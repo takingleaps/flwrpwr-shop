@@ -575,26 +575,41 @@ main section.block:not(.story):not(.best)::after{content:"";position:absolute;z-
 }
 
 /* ---------- 29. Our Roots sky + Foundations cards (Cassandra mockup, Nov 27) ---------- */
-/* The mission/roots section becomes a blue-sky panel like the client mockup:
-   full-bleed sky photo on the section wash, white text, blue cause cards. */
-main section.block.mission.roots::after{
+/* Nov 28: the section IS the sky now. The sky photo sits on the section
+   itself, full-bleed edge to edge — the ::after wash read as a block of
+   colour pasted on cream. Content stays capped at --wrap. */
+main section.block.mission.roots{
+  max-width:none;
   background:
     linear-gradient(rgba(43,140,220,.42),rgba(43,140,220,.18) 55%,rgba(43,140,220,.42)),
     url("../img/blue-sky-hero.webp") center 30%/cover no-repeat;
-  animation:none;
 }
+main section.block.mission.roots::after{display:none}
+main section.block.mission.roots>.roots-grid,main section.block.mission.roots>.gives{max-width:var(--wrap);margin-inline:auto}
 .mission.roots .gives::before{display:none}
 .mission.roots{color:#fff}
 .mission.roots .title{color:#fffdf7;text-shadow:0 2px 14px rgba(224,64,138,.6),0 1px 3px rgba(20,80,160,.5)}
 .mission.roots .quote{color:#fff;text-shadow:0 1px 8px rgba(20,80,160,.55)}
 .mission.roots .roots-copy p{color:#fff;text-shadow:0 1px 6px rgba(20,80,160,.5)}
 .mission.roots .roots-copy .sign{color:#fff;text-shadow:0 1px 8px rgba(20,80,160,.55)}
+.mission.roots .gives .lede{color:#fff;font-style:italic;text-shadow:0 1px 6px rgba(20,80,160,.5)}
+/* Light theme: white copy is unreadable on a light sky, so the copy goes
+   dark plum. Dark theme keeps white (the sky is dimmed there). */
+:root[data-theme="light"] .mission.roots .quote{color:var(--ink);text-shadow:none}
+:root[data-theme="light"] .mission.roots .roots-copy p{color:var(--ink);text-shadow:none}
+:root[data-theme="light"] .mission.roots .roots-copy .sign{color:var(--ink);text-shadow:none}
+:root[data-theme="light"] .mission.roots .gives .lede{color:var(--ink);text-shadow:none}
+/* Pill fix (Nov 28): "OUR" was invisible. :root .title sets
+   -webkit-text-fill-color:transparent for the gradient-text treatment,
+   and the pill rule never reset it, so the plain word rendered
+   transparent while the <em> word showed — the visible text sat right
+   of centre. Reset the fill colour and centre with margin auto. */
 .mission.roots .gives .title{
-  display:inline-flex;background:#fffdf7;color:var(--pink);
+  display:flex;width:fit-content;margin-inline:auto;
+  background:#fffdf7;background-clip:border-box;color:var(--pink);-webkit-text-fill-color:var(--pink);
   border:2px solid var(--pink);border-radius:999px;padding:10px 26px;
   text-shadow:none;font-size:clamp(22px,5.4vw,32px);white-space:nowrap;
 }
-.mission.roots .gives .lede{color:#fff;font-style:italic;text-shadow:0 1px 6px rgba(20,80,160,.5)}
 .mission.roots .cause{
   display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start;
   background:rgba(23,110,205,.72);border:2px solid rgba(255,255,255,.9);
