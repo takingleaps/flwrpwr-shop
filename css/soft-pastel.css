@@ -580,9 +580,18 @@ main section.block:not(.story):not(.best)::after{content:"";position:absolute;z-
    colour pasted on cream. Content stays capped at --wrap. */
 main section.block.mission.roots{
   max-width:none;
-  background:
+  /* Nov 30: full-bleed sky melts into the cream sections above and below
+     instead of cutting a hard line. Top + bottom cream fades are the
+     topmost background layers, so they soften the seams without ever
+     covering the heading or cards (content stays above the background). */
+  background-image:
+    linear-gradient(180deg,var(--cream),rgba(255,249,241,0)),
+    linear-gradient(0deg,var(--cream),rgba(255,249,241,0)),
     linear-gradient(rgba(43,140,220,.42),rgba(43,140,220,.18) 55%,rgba(43,140,220,.42)),
-    url("../img/blue-sky-hero.webp") center 30%/cover no-repeat;
+    url("../img/blue-sky-hero.webp");
+  background-size:100% clamp(90px,13vw,170px),100% clamp(90px,13vw,170px),100% 100%,cover;
+  background-position:center top,center bottom,center,center 30%;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat;
 }
 main section.block.mission.roots::after{display:none}
 main section.block.mission.roots>.roots-grid,main section.block.mission.roots>.gives{max-width:var(--wrap);margin-inline:auto}
