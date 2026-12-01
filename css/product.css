@@ -1,0 +1,130 @@
+/* ================================================================
+   product.css  ·  dedicated Shop + strain product pages
+   Loaded only by shop.html and the six strain pages, never index.
+   Reuses the site tokens (--pink, --lav, --cream, --display, --body)
+   so these pages match the pastel homepage. (Nov 30)
+   ================================================================ */
+
+.pdp-main{ padding:104px 0 56px; }
+.wrap{ width:min(1120px,92vw); margin:0 auto; }
+
+/* ---- breadcrumb / back ---- */
+.pdp-crumbs{
+  display:flex; gap:9px; align-items:center; flex-wrap:wrap;
+  font:700 12.5px/1 var(--label,var(--body)); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-2); margin:0 0 26px;
+}
+.pdp-crumbs a{ color:var(--ink-2); text-decoration:none; transition:color .2s; }
+.pdp-crumbs a:hover{ color:var(--pink); }
+.pdp-crumbs span{ opacity:.45; }
+
+/* ---- product hero ---- */
+.pdp{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(24px,5vw,64px); align-items:center;
+}
+@media (max-width:820px){ .pdp{ grid-template-columns:1fr; gap:26px; } }
+
+.pdp-media{
+  position:relative; border-radius:34px;
+  padding:clamp(18px,4vw,42px);
+  background:linear-gradient(160deg,var(--pink-mist),var(--pink-soft));
+  box-shadow:0 26px 64px -34px rgba(75,37,71,.55);
+  overflow:hidden;
+}
+.pdp-media.v-sativa{ background:linear-gradient(160deg,#fff6cf,#ffe58a); }
+.pdp-media.v-hybrid{ background:linear-gradient(160deg,var(--pink-mist),var(--pink-soft)); }
+.pdp-media.v-indica{ background:linear-gradient(160deg,#f3ecff,#d8c6fb); }
+
+/* photo switcher (site.js data-rotate drives it) */
+.pdp-shots{ position:relative; margin:0; aspect-ratio:1/1; }
+.pdp-shots img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; opacity:0; transition:opacity .45s ease;
+  filter:drop-shadow(0 18px 26px rgba(75,37,71,.28));
+}
+.pdp-shots img.on{ opacity:1; }
+.pdp-shots .rot-dots{
+  position:absolute; left:0; right:0; bottom:2px;
+  display:flex; gap:7px; justify-content:center;
+}
+.pdp-shots .rot-dots button{
+  width:9px; height:9px; padding:0; border:0; border-radius:50%;
+  background:rgba(75,37,71,.22); cursor:pointer; transition:background .2s;
+}
+.pdp-shots .rot-dots button.on{ background:var(--pink); }
+.pdp-shots .rot-arrow{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  width:40px; height:40px; border:0; border-radius:50%;
+  background:rgba(255,255,255,.72); color:var(--ink);
+  display:grid; place-items:center; cursor:pointer; transition:background .2s;
+}
+.pdp-shots .rot-arrow:hover{ background:#fff; }
+.pdp-shots .rot-arrow.prev{ left:8px; } .pdp-shots .rot-arrow.next{ right:8px; }
+.pdp-shots .rot-arrow svg{ width:22px; height:22px; }
+
+/* ---- info column ---- */
+.pdp-vibe{
+  display:inline-flex; align-items:center; gap:8px;
+  font:700 12.5px/1 var(--label,var(--body)); letter-spacing:.16em;
+  text-transform:uppercase; padding:8px 15px; border-radius:999px;
+  background:#fff; box-shadow:0 2px 0 rgba(75,37,71,.12);
+}
+.pdp-vibe svg{ width:16px; height:16px; }
+.pdp-vibe.sativa{ color:#c26a00; } .pdp-vibe.hybrid{ color:var(--pink-deep); } .pdp-vibe.indica{ color:#6b3cc4; }
+
+.pdp-name{ font:400 clamp(38px,7vw,66px)/1.02 var(--display); color:var(--ink); margin:16px 0 4px; }
+.pdp-tagline{ font:700 14px/1.4 var(--label,var(--body)); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 18px; }
+.pdp-desc{ font:400 17px/1.65 var(--body); color:var(--ink); max-width:48ch; margin:0 0 22px; }
+
+.pdp-meta{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 26px; padding:0; }
+.pdp-meta li{
+  list-style:none; display:flex; align-items:center; gap:7px;
+  font:700 11.5px/1 var(--label,var(--body)); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-2);
+  padding:9px 13px; border-radius:13px; background:#fff;
+}
+.pdp-meta li svg{ width:15px; height:15px; color:var(--pink); }
+
+.pdp-cta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.pdp-cta .btn{ min-height:54px; }
+.pdp-flag{
+  display:inline-flex; align-items:center; gap:7px;
+  font:700 11.5px/1 var(--label,var(--body)); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+.pdp-flag::before{ content:""; width:9px; height:9px; border-radius:50%; background:var(--lav); }
+
+/* ---- related strains ---- */
+.pdp-related{ margin:clamp(52px,8vw,92px) 0 0; }
+.pdp-related h2{
+  text-align:center; font:400 clamp(26px,4vw,38px)/1 var(--display);
+  color:var(--ink); margin:0 0 24px;
+}
+.rel-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; }
+.rel-card{
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  gap:9px; padding:20px 14px; border-radius:24px; background:var(--pink-mist);
+  text-decoration:none; transition:transform .25s ease, box-shadow .25s ease;
+}
+.rel-card:hover{ transform:translateY(-4px); box-shadow:0 18px 34px -22px rgba(75,37,71,.5); }
+.rel-card.v-sativa{ background:#fff6cf; } .rel-card.v-hybrid{ background:var(--pink-soft); } .rel-card.v-indica{ background:#f1e9ff; }
+.rel-card img{ width:78px; height:120px; object-fit:contain; filter:drop-shadow(0 8px 12px rgba(75,37,71,.22)); }
+.rel-card b{ font:700 15px/1.2 var(--body); color:var(--ink); }
+.rel-card span{ font:700 10.5px/1 var(--label,var(--body)); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2); }
+
+/* ================================================================
+   Shop page: the product grid cards become links (site.js adds
+   .card-actions + .card-view only when body[data-page="shop"]).
+   ================================================================ */
+.shop-page-head{ text-align:center; padding:104px 0 2px; }
+.product-grid .card h4 .card-link{ color:inherit; text-decoration:none; }
+.product-grid .card h4 .card-link:hover{ color:var(--pink); }
+.product-grid .card-actions{ display:flex; gap:8px; align-items:stretch; margin-top:8px; }
+.product-grid .card-actions .btn{ width:auto; flex:1 1 0; margin-top:0; min-height:42px; }
+.btn-ghost{ background:transparent; border-color:var(--pink-2); color:var(--pink-deep); box-shadow:none; }
+.btn-ghost:hover{ background:var(--pink-soft); transform:translateY(-2px); }
+
+/* shop page: clear the fixed header above the grid */
+.shop-page .wrap{ padding-top:100px; }
+.shop-page .block.shop{ padding-top:16px; }

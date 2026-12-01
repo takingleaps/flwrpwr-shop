@@ -19,6 +19,8 @@
   const BUDS = ['thai-stick', 'maui-wowie', 'northern-lights'];
   const state = { type: 'flower', filter: 'all' };
   const grid = $('[data-grid]');
+  const joinHref = document.getElementById('join') ? '#join' : 'index.html#join';
+  const onShop = document.body.dataset.page === 'shop';
 
   function render() {
     const list = STRAINS.filter(s => state.filter === 'all' || s.vibe === state.filter);
@@ -38,10 +40,13 @@
       const nav = `<button class="card-arrow prev" type="button" aria-label="Previous photo of ${s.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="card-arrow next" type="button" aria-label="Next photo of ${s.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="card-dots" aria-hidden="true">${slides.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>`;
       return `<article class="card ${s.vibe}${flower ? '' : ' preroll'}" style="--i:${i}" data-tilt>
         <div class="card-img has-slides${flower ? '' : ' is-photo'}" data-slides>${ready ? '' : '<span class="card-flag">Coming soon</span>'}${slides.join('')}${nav}</div>
-        <h4>${s.name}</h4><span class="meta">${meta}</span>
-        ${ready
-          ? `<button class="btn btn-pink" type="button" data-reserve="${s.name}" data-burst>Reserve</button>`
-          : `<a class="btn btn-outline soon" href="#join">Notify me</a>`}
+        <h4>${onShop ? `<a class="card-link" href="${s.slug}.html">${s.name}</a>` : s.name}</h4><span class="meta">${meta}</span>
+        ${onShop ? '<div class="card-actions">' : ''}
+          ${ready
+            ? `<button class="btn btn-pink" type="button" data-reserve="${s.name}" data-burst>Reserve</button>`
+            : `<a class="btn btn-outline soon" href="${joinHref}">Notify me</a>`}
+          ${onShop ? `<a class="btn btn-ghost card-view" href="${s.slug}.html">View</a>` : ''}
+        ${onShop ? '</div>' : ''}
       </article>`;
     }).join('');
     $('[data-shop-title] span').textContent = flower ? 'Premium Flower' : 'Cannabis Pre-rolls';
@@ -59,6 +64,8 @@
     dots.forEach((el, j) => el.classList.toggle('on', j === k));
   }
   const step = (box, d) => show(box, +(box.dataset.at || 0) + d);
+
+  if (grid) {
   let sx = null, sy = null, swiped = false;
   grid.addEventListener('pointerdown', e => { swiped = false; if (e.target.closest('[data-slides]')) { sx = e.clientX; sy = e.clientY; } }, { passive: true });
   grid.addEventListener('pointerup', e => {
@@ -87,7 +94,7 @@
   }
   $$('.chips [data-filter]').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
   $$('[data-vibe]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.vibe)));
-  $('[data-shop-all]').addEventListener('click', () => { state.type = 'flower'; $$('.shop-toggle [data-type]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.type === 'flower'))); setFilter('all'); });
+  const shopAll = $('[data-shop-all]'); if (shopAll) shopAll.addEventListener('click', () => { state.type = 'flower'; $$('.shop-toggle [data-type]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.type === 'flower'))); setFilter('all'); });
 
   /* sample reserve list (preview only) */
   let count = 0;
@@ -104,6 +111,7 @@
     say(`${b.dataset.reserve} added to your reserve list (preview)`);
   });
   cartBtn.addEventListener('click', () => say(count ? `${count} item${count > 1 ? 's' : ''} on your reserve list (preview)` : 'Your reserve list is empty'));
+  } // end if(grid): shop-grid interactions only run where the grid exists
 
   /* join form is handled by the live signup.js (Supabase) */
 
@@ -216,12 +224,14 @@
 
   /* ---------- newspaper editions popup ---------- */
   const eds = $('[data-editions]');
+  if (eds) { // editions popup is homepage-only; skip on sub-pages
   let edReturn = null;
   const edClose = () => { eds.hidden = true; if (edReturn) edReturn.focus(); };
   $$('[data-editions-open]').forEach(b => b.addEventListener('click', () => { edReturn = b; eds.hidden = false; $('[data-editions-close]').focus(); }));
   $('[data-editions-close]').addEventListener('click', edClose);
   eds.addEventListener('click', e => { if (e.target === eds) edClose(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !eds.hidden) edClose(); });
+  } // end if(eds)
 
   /* ---------- drawer ---------- */
   const drawer = $('[data-drawer]'), openBtn = $('[data-menu-open]');
@@ -250,6 +260,7 @@
 
   /* ---------- best sellers carousel: dots + drag, no arrows ---------- */
   const track = $('[data-carousel]'), dots = $('[data-dots]');
+  if (track && dots) {
   const cards = $$('.best-card', track);
   dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Show best seller ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('');
   const dotBtns = $$('button', dots);
@@ -273,9 +284,11 @@
     ['pointerdown', 'focusin', 'wheel', 'touchstart'].forEach(ev => track.addEventListener(ev, () => clearInterval(auto), { once: true, passive: true }));
   }
 
+  } // end if(track&&dots): best-sellers carousel
+
   /* ---------- ticker duplicate for seamless loop ---------- */
   const tick = $('[data-ticker]');
-  tick.innerHTML += tick.innerHTML;
+  if (tick) tick.innerHTML += tick.innerHTML;
 
   /* ---------- flowers and petals riding on the rainbow dividers (call 23:17) ---------- */
   const RB_COLORS = ['#f4a3c6', '#f9c6dc', '#cdb8f6', '#ffe29a', '#ffffff'];
@@ -296,7 +309,7 @@
     rb.appendChild(layer);
   });
 
-  render();
+  if (grid) render();
 
   /* ---------- v2: one ribbon at a time. If two dividers end up stacked (section order), keep the first ---------- */
   function dedupeRibbons() {
