@@ -116,25 +116,25 @@
 /* 8. Dark mode is a soft pastel dusk: lavender and periwinkle, never near-black, sky photo left bright */
 :root[data-theme="dark"]{
   color-scheme:only light;
-  --cream:#b1a7ea; --surface:#ccc5f4; --frame:#eeebff; --glass:rgba(218,212,250,.92); --head-bg:#a096e2;
+  --cream:#c4bcf2; --surface:#ccc5f4; --frame:#eeebff; --glass:rgba(218,212,250,.92); --head-bg:#b6adee;
   --ink:#2b2260; --ink-2:#4b4190; --line:rgba(60,45,140,.26);
   --pink:#b3226b; --pink-deep:#9e1b5e; --pink-soft:#c9bef2; --pink-mist:#c6bdf2;
   --glow:rgba(255,255,255,.4); --glow-2:rgba(255,255,255,.15);
   --hero-tint:linear-gradient(180deg,rgba(150,132,232,.26),rgba(170,160,240,.08) 50%,rgba(191,182,240,.12));
-  --mission-glow:rgba(120,140,250,.2); --story-band:#a59be5;
-  --sky:#a096e2; --sky-ink:#2b2260;
+  --mission-glow:rgba(120,140,250,.2); --story-band:#bbb2f0;
+  --sky:#b6adee; --sky-ink:#2b2260;
 }
-:root[data-theme="dark"] body{background:linear-gradient(180deg,#b1a7ea 0%,#bbb3ef 35%,#aca2e6 60%,#a7abe9 100%)}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#c4bcf2 0%,#ccc6f6 35%,#bfb7f1 60%,#bcc0f4 100%)}
 :root[data-theme="dark"] .hero-field{filter:none}
 :root[data-theme="dark"] .site-head{background:var(--sky);border-bottom:0;color:var(--sky-ink)}
 :root[data-theme="dark"] .site-head .icon-btn{color:var(--sky-ink)}
 :root[data-theme="dark"] .site-head .menu-btn span{background:var(--sky-ink)}
 :root[data-theme="dark"] .site-head:not(.scrolled){box-shadow:none}
-:root[data-theme="dark"] .hero::before{content:"";position:absolute;inset:0 0 auto;height:clamp(140px,22vh,220px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,#a096e2 0%,rgba(160,150,226,.7) 35%,rgba(160,150,226,0) 100%)}
+:root[data-theme="dark"] .hero::before{content:"";position:absolute;inset:0 0 auto;height:clamp(140px,22vh,220px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,#b6adee 0%,rgba(182,173,238,.7) 35%,rgba(182,173,238,0) 100%)}
 :root[data-theme="dark"] .title{text-shadow:none}
 :root[data-theme="dark"] .ticker{background:#7868da;border-color:#a99ef3;color:#fff}
-:root[data-theme="dark"] .site-foot{background:#a097e2}
-:root[data-theme="dark"] .foot-field{background:linear-gradient(180deg,rgba(160,151,226,0),#a097e2 60%,#969be6)}
+:root[data-theme="dark"] .site-foot{background:#b6adee}
+:root[data-theme="dark"] .foot-field{background:linear-gradient(180deg,rgba(182,173,238,0),#b6adee 60%,#aeb4f0)}
 :root[data-theme="dark"] .join-form input{background:#eeebff;color:#2b2260}
 :root[data-theme="dark"] .drawer-panel{background:#c5bdf2}
 :root[data-theme="dark"] .ig-cap{background:rgba(236,232,255,.92);color:#2b2260;border-color:rgba(255,255,255,.6)}
