@@ -449,28 +449,28 @@ html.has-cursor input,html.has-cursor textarea{cursor:text}
 
 /* ---------- dark theme: purple + blue, per the meeting (no green, brown, black or red) ---------- */
 :root[data-theme="dark"]{
-  --cream:#17113d; --surface:#251b5c; --frame:#3a2c80; --glass:rgba(37,27,92,.88); --head-bg:rgba(23,17,61,.92);
-  --ink:#f6efff; --ink-2:#c8b9f4; --line:rgba(185,155,240,.38);
-  --pink:#ff5fa6; --pink-deep:#ff86bd; --pink-soft:#3b2b7a; --pink-mist:#21185a;
-  --glow:rgba(30,22,80,.55); --glow-2:rgba(30,22,80,.25);
-  --hero-tint:linear-gradient(180deg,rgba(52,40,150,.45),rgba(40,60,170,.18) 50%,rgba(23,17,61,.2));
-  --mission-glow:rgba(91,124,250,.22); --story-band:#211a63;
+  --cream:#c4bcf2; --surface:#ccc5f4; --frame:#eeebff; --glass:rgba(218,212,250,.92); --head-bg:#b6adee;
+  --ink:#2b2260; --ink-2:#4b4190; --line:rgba(60,45,140,.26);
+  --pink:#b3226b; --pink-deep:#9e1b5e; --pink-soft:#c9bef2; --pink-mist:#c6bdf2;
+  --glow:rgba(255,255,255,.4); --glow-2:rgba(255,255,255,.15);
+  --hero-tint:linear-gradient(180deg,rgba(182,173,238,.3),rgba(191,182,240,.12) 50%,rgba(196,188,242,.14));
+  --mission-glow:rgba(120,140,250,.2); --story-band:#bbb2f0;
 }
-:root[data-theme="dark"] body{background:linear-gradient(180deg,#17113d 0%,#1b1650 35%,#17113d 60%,#1a1a58 100%)}
-:root[data-theme="dark"] .hero-field{filter:saturate(1.05) brightness(.82)}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#c4bcf2 0%,#ccc6f6 35%,#bfb7f1 60%,#bcc0f4 100%)}
+:root[data-theme="dark"] .hero-field{filter:none}
 :root[data-theme="dark"] .hero-copy .hero-sub{color:var(--ink-2)}
 /* pastel cards stay pastel in dark mode, like stickers, and keep dark plum text for contrast */
 :root[data-theme="dark"] :is(.vibe-card,.card-img,.vt,.best-card,.badges li,.mission-row p,.events-card,.edition,.paper){--ink:#4b2547;--ink-2:#7a5474;--pink-deep:#d01f6c;--pink:#ec2f7f;color:var(--ink)}
 :root[data-theme="dark"] .events-card .btn-pink{color:#fff}
-:root[data-theme="dark"] .title{text-shadow:3px 3px 0 #3b2b7a}
+:root[data-theme="dark"] .title{text-shadow:none}
 :root[data-theme="dark"] .cart-btn b{color:#fff}
-:root[data-theme="dark"] .ticker{background:#5b4bd6;border-color:#7b6cf0}
+:root[data-theme="dark"] .ticker{background:#c9bef2;border-color:#d8cff6}
 :root[data-theme="dark"] .ticker-track svg{color:#ffd84d}
 :root[data-theme="dark"] .wm-word{background-image:linear-gradient(90deg,#ff7ab6,#a9c4ff,#ff7ab6)}
-:root[data-theme="dark"] .site-foot{background:#1e1650}
-:root[data-theme="dark"] .foot-field{background:linear-gradient(180deg,rgba(30,22,80,0),#2b2378 60%,#3a3aa0)}
-:root[data-theme="dark"] .join-form input{background:#1c1450}
-:root[data-theme="dark"] .drawer-panel{background:#1e1650}
+:root[data-theme="dark"] .site-foot{background:#b6adee}
+:root[data-theme="dark"] .foot-field{background:linear-gradient(180deg,rgba(182,173,238,0),#b6adee 60%,#aeb4f0)}
+:root[data-theme="dark"] .join-form input{background:#eeebff;color:#2b2260}
+:root[data-theme="dark"] .drawer-panel{background:#c5bdf2}
 :root[data-theme="dark"] .rainbow .rb-lav{stroke:#a9c4ff}
 :root[data-theme="dark"] .sparkle.s2{background:#a9c4ff}
 .theme-btn svg{width:26px;height:26px}
@@ -491,7 +491,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:text}
 
 /* ---------- front page stays blue: sky header + blue-sky daisy hero (client, Nov 11 and Nov 24 call) ---------- */
 :root{--sky:#3fb3ff;--sky-ink:#22184f}
-:root[data-theme="dark"]{color-scheme:only dark}
+:root[data-theme="dark"]{color-scheme:only light}
 :root[data-theme="light"] .site-head{background:var(--sky);border-bottom:0;color:var(--sky-ink)}
 :root[data-theme="light"] .site-head .icon-btn{color:var(--sky-ink)}
 :root[data-theme="light"] .site-head .menu-btn span{background:var(--sky-ink)}
