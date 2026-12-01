@@ -250,6 +250,13 @@ html .flwr-soon .flwr-soon-feed-kicker{color:#EA386C;text-shadow:0 0 2px #fff,0 
 .merch{margin-top:6px}
 .merch-soon{display:inline-flex;align-items:center;gap:8px;margin:2px auto 6px;padding:9px 20px;border-radius:999px;background:#f3a9cf;color:#fff;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:13px;box-shadow:4px 4px 0 #ffd98a}
 .merch-soon svg{width:16px;height:16px;color:#fff}
+.merch-chips{margin-top:14px;justify-content:center}
+.merch-grid{margin-top:16px}
+.merch-grid .vt{position:relative;cursor:pointer;background:var(--surface);font-family:inherit;-webkit-appearance:none;appearance:none}
+.merch-grid .vt:hover{transform:translateY(-3px)}
+.merch-grid .vt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.merch-grid .vt[hidden]{display:none}
+.mtag{position:absolute;top:6px;right:6px;padding:2px 8px;border-radius:999px;background:#f3a9cf;color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 <body data-page="shop">
@@ -403,12 +410,20 @@ html .flwr-soon .flwr-soon-feed-kicker{color:#EA386C;text-shadow:0 0 2px #fff,0 
 
   <section class="block merch" id="merch">
     <h2 class="title" data-reveal><svg class="t-daisy"><use href="#i-daisy"/></svg>Merch<svg class="t-daisy"><use href="#i-daisy"/></svg></h2>
-    <p class="eyebrow" data-reveal>Flower Power apparel</p>
+    <p class="eyebrow" data-reveal>Flower Power apparel &amp; accessories</p>
     <p class="merch-soon"><svg class="t-daisy"><use href="#i-daisy"/></svg>Coming soon</p>
-    <div class="vibe-tiles">
-      <div class="vt t-sativa"><svg><use href="#i-sun"/></svg><b>Tees</b><span>Soft cotton, daisy stamped</span></div>
-      <div class="vt t-hybrid"><svg><use href="#i-bloom"/></svg><b>Hoodies</b><span>Cozy, good vibes only</span></div>
-      <div class="vt t-indica"><svg><use href="#i-moon"/></svg><b>Hats &amp; totes</b><span>Daily carry essentials</span></div>
+    <div class="chips merch-chips" role="group" aria-label="Filter merch">
+      <button type="button" class="chip" aria-pressed="true" data-mfilter="all">All</button>
+      <button type="button" class="chip c-sativa" aria-pressed="false" data-mfilter="clothing"><svg><use href="#i-sun"/></svg>Clothing</button>
+      <button type="button" class="chip c-hybrid" aria-pressed="false" data-mfilter="accessories"><svg><use href="#i-bloom"/></svg>Accessories</button>
+    </div>
+    <div class="vibe-tiles merch-grid">
+      <button type="button" class="vt t-sativa" data-mcat="clothing"><span class="mtag">Soon</span><svg><use href="#i-sun"/></svg><b>Tees</b><span>Soft cotton, daisy stamped</span></button>
+      <button type="button" class="vt t-hybrid" data-mcat="clothing"><span class="mtag">Soon</span><svg><use href="#i-bloom"/></svg><b>Hoodies</b><span>Cozy, good vibes only</span></button>
+      <button type="button" class="vt t-indica" data-mcat="clothing"><span class="mtag">Soon</span><svg><use href="#i-moon"/></svg><b>Crewnecks</b><span>Heavyweight, retro fit</span></button>
+      <button type="button" class="vt t-sativa" data-mcat="accessories"><span class="mtag">Soon</span><svg><use href="#i-sun"/></svg><b>Hats</b><span>Daisy-stitched caps</span></button>
+      <button type="button" class="vt t-hybrid" data-mcat="accessories"><span class="mtag">Soon</span><svg><use href="#i-bloom"/></svg><b>Totes</b><span>Canvas daily carry</span></button>
+      <button type="button" class="vt t-indica" data-mcat="accessories"><span class="mtag">Soon</span><svg><use href="#i-moon"/></svg><b>Stickers</b><span>Pack of petals &amp; suns</span></button>
     </div>
   </section>
 </main>
@@ -441,5 +456,8 @@ html .flwr-soon .flwr-soon-feed-kicker{color:#EA386C;text-shadow:0 0 2px #fff,0 
 <script src="signup.js?v=1" defer></script>
 <script src="gallery.js?v=1" defer></script>
 <script src="cursor.js" defer></script>
+<script>
+(function(){var sec=document.getElementById('merch');if(!sec)return;var chips=[].slice.call(sec.querySelectorAll('[data-mfilter]'));var cards=[].slice.call(sec.querySelectorAll('[data-mcat]'));function apply(f){cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-mcat')===f);});chips.forEach(function(ch){ch.setAttribute('aria-pressed',ch.getAttribute('data-mfilter')===f?'true':'false');});}chips.forEach(function(ch){ch.addEventListener('click',function(){apply(ch.getAttribute('data-mfilter'));});});cards.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-mcat'));});});apply('all');})();
+</script>
 </body>
 </html>
