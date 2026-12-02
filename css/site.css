@@ -72,9 +72,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-outline:hover{background:var(--pink-soft);transform:translateY(-2px)}
 .btn-big{font-size:20px;min-height:60px;padding:16px 40px}
 /* Header 3D shop button — prominent pink pill, on-theme pastel (Dec 2) */
-.head-3d{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--pink);color:#fff;border:3px solid var(--pink);border-radius:999px;font:900 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:3px 3px 0 var(--pink-2);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
-.head-3d:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink-2)}
-@media (max-width:699px){.head-3d{min-height:44px;padding:0 12px;font-size:12px;letter-spacing:.04em}}
+.head-shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.95);backdrop-filter:blur(8px);color:var(--pink);z-index:3;box-shadow:0 0 0 1px rgba(236,47,127,.18),0 0 14px 2px rgba(236,47,127,.28),0 0 30px 8px rgba(185,155,240,.22);animation:roomGlow 3.4s ease-in-out infinite;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.head-shop:hover{transform:translate(-50%,-50%) scale(1.08)}
+.head-shop svg{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(236,47,127,.55))}
+:root[data-theme="dark"] .head-shop{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);color:var(--pink)}
+@media (max-width:420px){.head-shop{width:42px;height:42px}.head-shop svg{width:23px;height:23px}}
+@media (prefers-reduced-motion:reduce){.head-shop{animation:none}}
 
 /* ---------- headings ---------- */
 .block{position:relative;padding:56px 18px;max-width:var(--wrap);margin:0 auto}
