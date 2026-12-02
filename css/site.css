@@ -471,6 +471,7 @@ html.has-cursor input,html.has-cursor textarea{cursor:text}
 :root[data-theme="dark"] .ticker{background:#c9bef2;border-color:#d8cff6}
 :root[data-theme="dark"] .ticker-track svg{color:#ffd84d}
 :root[data-theme="dark"] .wm-word{background-image:linear-gradient(90deg,#ff7ab6,#a9c4ff,#ff7ab6)}
+:root[data-theme="dark"] .site-head{background:#b6adee;color:#2b2260;border-bottom-color:#c9bef2}
 :root[data-theme="dark"] .site-foot{background:#b6adee}
 :root[data-theme="dark"] .foot-field{background:linear-gradient(180deg,rgba(182,173,238,0),#b6adee 60%,#aeb4f0)}
 :root[data-theme="dark"] .join-form input{background:#eeebff;color:#2b2260}
@@ -689,13 +690,14 @@ body{font-weight:400;font-size:17px;line-height:1.65}
 }
 
 /* ===== 3D shop launch button (white glass + neon feather glow) + byyy credit ===== */
-.room-launch{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:6px}
-.room-cta{position:relative;background:rgba(255,255,255,.58);color:var(--pink);border:2px solid rgba(255,255,255,.92);border-radius:999px;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);text-shadow:0 1px 10px rgba(255,255,255,.65);animation:roomGlow 3.4s ease-in-out infinite}
-.room-cta .room-ico{width:28px;height:28px;flex-shrink:0;filter:drop-shadow(0 0 7px rgba(236,47,127,.55))}
-.room-cta:hover{transform:translateY(-2px);background:rgba(255,255,255,.72)}
+.room-launch{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.room-icon-btn{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.92);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);color:var(--pink);text-decoration:none;animation:roomGlow 3.4s ease-in-out infinite;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}
+.room-icon-btn .room-ico{width:52px;height:52px;filter:drop-shadow(0 0 8px rgba(236,47,127,.6))}
+.room-cap{font:800 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);text-shadow:0 1px 10px rgba(255,255,255,.6)}
+.room-icon-btn:hover{transform:translateY(-3px) scale(1.04);background:rgba(255,255,255,.68)}
 @keyframes roomGlow{0%,100%{box-shadow:0 0 0 1px rgba(236,47,127,.22),0 0 16px 2px rgba(236,47,127,.30),0 0 40px 10px rgba(185,155,240,.28)}50%{box-shadow:0 0 0 1px rgba(236,47,127,.34),0 0 26px 5px rgba(236,47,127,.52),0 0 56px 15px rgba(185,155,240,.44)}}
 .byyy-credit{display:inline-flex;align-items:center;gap:6px;font:700 12px/1 var(--body);letter-spacing:.05em;text-transform:none;color:var(--ink-2);text-decoration:none;opacity:.82;transition:opacity .2s,transform .2s}
 .byyy-mark{width:26px;height:26px;border-radius:7px;display:block;box-shadow:0 2px 9px rgba(43,34,96,.28)}
 .byyy-credit:hover .byyy-mark{transform:translateY(-1px)}
 .byyy-credit:hover{opacity:1;transform:translateY(-1px)}
-@media(prefers-reduced-motion:reduce){.room-cta{animation:none;box-shadow:0 0 0 1px rgba(236,47,127,.3),0 0 22px 4px rgba(236,47,127,.4),0 0 48px 12px rgba(185,155,240,.36)}}
+@media(prefers-reduced-motion:reduce){.room-icon-btn{animation:none;box-shadow:0 0 0 1px rgba(236,47,127,.3),0 0 22px 4px rgba(236,47,127,.4),0 0 48px 12px rgba(185,155,240,.36)}}
