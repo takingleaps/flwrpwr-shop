@@ -74,15 +74,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Header 3D shop button — prominent pink pill, on-theme pastel (Dec 2) */
 .head-shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;z-index:3;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .head-shop:hover{transform:translate(-50%,-50%) scale(1.06)}
-.head-shop-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.95);backdrop-filter:blur(8px);color:var(--pink);box-shadow:0 0 0 1px rgba(236,47,127,.18),0 0 12px 2px rgba(236,47,127,.28),0 0 26px 7px rgba(185,155,240,.22);animation:roomGlow 3.4s ease-in-out infinite}
-.head-shop-ic svg{width:20px;height:20px;filter:drop-shadow(0 0 5px rgba(236,47,127,.55))}
+.head-shop-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.78);border:2px solid rgba(255,255,255,.98);backdrop-filter:blur(8px);color:var(--pink);box-shadow:0 0 0 1px rgba(236,47,127,.22),0 0 12px 2px rgba(236,47,127,.3),0 0 26px 7px rgba(185,155,240,.22);animation:roomGlow 3.4s ease-in-out infinite}
+.head-shop-ic svg{width:25px;height:25px;filter:drop-shadow(0 0 3px rgba(236,47,127,.45))}
+.head-shop-ic svg g{stroke-width:3}
 .head-shop-cap{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center;white-space:nowrap}
 .head-shop-cap b{font:800 8.5px/1.1 var(--body);letter-spacing:.11em;text-transform:uppercase;color:var(--pink)}
 .head-shop-cap i{font:600 7.5px/1.1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.8}
 :root[data-theme="dark"] .head-shop-ic{background:rgba(255,255,255,.75);color:var(--pink)}
 .foot-build{display:inline-flex;align-items:center;gap:7px;margin:2px auto;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.5);border:2px solid var(--pink-soft);color:var(--pink);font:800 12.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 5px 16px -9px rgba(236,47,127,.55);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .foot-build:hover{transform:translateY(-2px);background:var(--pink);color:#fff;box-shadow:0 10px 22px -10px rgba(236,47,127,.6)}
-@media (max-width:420px){.head-shop-ic{width:32px;height:32px}.head-shop-ic svg{width:19px;height:19px}.head-shop-cap b{font-size:8px}.head-shop-cap i{font-size:7px}}
+@media (max-width:420px){.head-shop-ic{width:36px;height:36px}.head-shop-ic svg{width:24px;height:24px}.head-shop-cap b{font-size:8px}.head-shop-cap i{font-size:7px}}
 @media (prefers-reduced-motion:reduce){.head-shop-ic{animation:none}}
 
 /* ---------- headings ---------- */
