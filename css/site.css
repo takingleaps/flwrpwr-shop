@@ -630,6 +630,12 @@ body{font-weight:400;font-size:17px;line-height:1.65}
 /* Light mode is pastel cream everywhere — no brown/olive (Nov 27) */
 :root[data-theme="light"] .promise,
 :root[data-theme="light"] .vibe{background:var(--cream)}
+/* Dark mode is pastel lavender everywhere too — no brown/olive (Dec 2).
+   site.css must paint these sections itself, not rely on soft-pastel.css
+   overriding it: when the two files are out of sync (stale cache) the old
+   theme bleeds through. --cream is #fff9f1 in light, #c4bcf2 in dark. */
+:root[data-theme="dark"] .promise,
+:root[data-theme="dark"] .vibe{background:var(--cream)}
 :root[data-theme="light"] .ticker-track svg{color:#fff}
 :root[data-theme="light"] .menu-btn span{background:#e2508f}
 :root[data-theme="light"] .drawer{background:rgba(247,156,195,.35)}
