@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .head-shop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;z-index:3;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .head-shop:hover{transform:translate(-50%,-50%) scale(1.06)}
 .head-shop-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.8);border:2px solid rgba(255,255,255,.98);backdrop-filter:blur(8px);color:var(--pink);box-shadow:0 0 0 1px rgba(236,47,127,.22),0 0 14px 3px rgba(236,47,127,.32),0 0 32px 9px rgba(185,155,240,.24);animation:roomGlow 3.4s ease-in-out infinite}
-.head-shop-ic svg{width:42px;height:42px;filter:drop-shadow(0 0 3px rgba(236,47,127,.45))}
+.head-shop-ic svg{width:42px;height:42px}
 .head-shop-ic svg g{stroke-width:2.8}
 .head-shop-cap{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center;white-space:nowrap}
 .head-shop-cap b{font:800 10.5px/1.1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
@@ -702,7 +702,7 @@ body{font-weight:400;font-size:17px;line-height:1.65}
 /* ===== 3D shop launch button (white glass + neon feather glow) + byyy credit ===== */
 .room-launch{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
 .room-icon-btn{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid rgba(255,255,255,.92);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);color:var(--pink);text-decoration:none;animation:roomGlow 3.4s ease-in-out infinite;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}
-.room-icon-btn .room-ico{width:52px;height:52px;filter:drop-shadow(0 0 8px rgba(236,47,127,.6))}
+.room-icon-btn .room-ico{width:52px;height:52px}
 .room-cap{font:800 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);text-shadow:0 1px 10px rgba(255,255,255,.6)}
 .room-icon-btn:hover{transform:translateY(-3px) scale(1.04);background:rgba(255,255,255,.68)}
 @keyframes roomGlow{0%,100%{box-shadow:0 0 0 1px rgba(236,47,127,.22),0 0 16px 2px rgba(236,47,127,.30),0 0 40px 10px rgba(185,155,240,.28)}50%{box-shadow:0 0 0 1px rgba(236,47,127,.34),0 0 26px 5px rgba(236,47,127,.52),0 0 56px 15px rgba(185,155,240,.44)}}
