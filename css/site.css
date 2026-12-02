@@ -71,6 +71,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn-outline{background:var(--surface);color:var(--pink)}
 .btn-outline:hover{background:var(--pink-soft);transform:translateY(-2px)}
 .btn-big{font-size:20px;min-height:60px;padding:16px 40px}
+/* Header 3D shop button — prominent pink pill, on-theme pastel (Dec 2) */
+.head-3d{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--pink);color:#fff;border:3px solid var(--pink);border-radius:999px;font:900 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:3px 3px 0 var(--pink-2);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.head-3d:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink-2)}
+@media (max-width:699px){.head-3d{min-height:44px;padding:0 12px;font-size:12px;letter-spacing:.04em}}
 
 /* ---------- headings ---------- */
 .block{position:relative;padding:56px 18px;max-width:var(--wrap);margin:0 auto}
