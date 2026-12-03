@@ -343,6 +343,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .roots-copy .sign{font:400 22px/1.3 var(--display);color:var(--pink)}
 .roots-photo{margin:0;max-height:460px;overflow:hidden;border:3px solid #fff;outline:2px solid var(--line)}
 .roots-photo img{width:100%;height:100%;object-fit:cover}
+.roots-photo.mission-poster{max-height:none}
+.roots-photo.mission-poster img{height:auto}
 .gives{margin-top:56px;text-align:center}
 .causes{display:grid;gap:14px;margin-top:20px;text-align:left}
 @media (min-width:900px){.causes{grid-template-columns:repeat(3,1fr)}}
