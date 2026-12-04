@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-copy{background:var(--glass);border:3px solid var(--frame);outline:2px solid var(--pink-2);padding:12px 22px;max-width:440px}
 .hero-kicker{margin:0;font-weight:1000;text-transform:uppercase;letter-spacing:.24em;font-size:clamp(15px,3.6vw,19px)}
 .hero-sub{margin:2px 0 0;font-size:15px;color:var(--ink-2)}
+.hero-est{margin:6px 0 0;font-size:13px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2)}
 .hero-cta{margin-top:10px}
 
 .sparkle{position:absolute;width:26px;height:26px;background:var(--yellow);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 2.6s ease-in-out infinite;z-index:2;pointer-events:none}
@@ -363,6 +364,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .story-photo{margin:0;position:relative;max-height:520px;overflow:hidden;border:3px solid #fff;outline:2px solid var(--lav-2)}
 .story-photo img{width:100%;height:100%;object-fit:cover}
 .story-photo figcaption{position:absolute;left:12px;bottom:12px;background:var(--surface);padding:4px 10px;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+/* Newspaper: show the whole front page, never crop it. */
+.story-stack .story-photo.paper-issue{width:100%;max-height:none;aspect-ratio:auto}
+.story-stack .story-photo.paper-issue img{height:auto;object-fit:contain;display:block}
 .story-copy .title{font-size:clamp(28px,5.4vw,44px)}
 .edition{text-decoration:none;color:inherit;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--lav-2);padding:10px;margin:6px 0 20px;max-width:420px;transition:transform .35s}
 .edition img{width:70px;height:88px;object-fit:cover}

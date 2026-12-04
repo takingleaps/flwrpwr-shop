@@ -223,6 +223,10 @@ section.block{ padding:48px 0; }
 /* story */
 .story-grid{ display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:start; }
 @media (max-width:860px){ .story-grid{ grid-template-columns:1fr; } }
+/* Newspaper: show the whole front page, never crop it. */
+.paper-issue{ margin:0; border:3px solid #fff; outline:2px solid var(--edge); overflow:hidden; background:var(--paper); }
+.paper-issue img{ width:100%; height:auto; display:block; }
+.paper-issue figcaption{ padding:10px 12px; font-weight:900; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:var(--rose-ink); text-align:center; }
 .story h2{ font-family:"Shrikhand",cursive; font-weight:600; font-size:clamp(2rem,4vw,2.9rem); line-height:1.08; }
 .story h2 .pink{ color:var(--coral); } .story h2 .leaf{ color:var(--leaf); }
 .story p{ color:var(--ink-soft); font-weight:700; margin-top:16px; max-width:56ch; }
