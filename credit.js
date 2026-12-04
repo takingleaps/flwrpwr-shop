@@ -23,7 +23,7 @@
   var STYLE_TEXT = [
     "@font-face{font-family:\"FP Mono\";src:url(assets/jbm500.woff2) format(\"woff2\");font-weight:500;font-display:swap}",
     "@font-face{font-family:\"FP Mono\";src:url(assets/jbm800.woff2) format(\"woff2\");font-weight:800;font-display:swap}",
-    ".studio{margin:18px 0 2px;font-size:11px;opacity:.45;text-align:right;padding-right:18px}",
+    ".studio{margin:34px 0 0;font-size:11px;opacity:.45;text-align:right;padding-right:18px}",
     ".studio a.fp-c{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;gap:6px 7px;padding:0;text-decoration:none;color:inherit}",
     ".fp-cm{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#070908;color:#f1f5f2;font:800 9px/1 \"FP Mono\",ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.04em;box-shadow:none}",
     ".fp-cm b{color:#37ff00;margin-right:1px;animation:none}",
@@ -54,10 +54,10 @@
     a.href = target;
     a.target = "_blank";
     a.rel = "noopener";
-    a.setAttribute("aria-label", "Designed and built by " + brand);
+    a.setAttribute("aria-label", "Built by " + brand);
     var txt = document.createElement("span");
     txt.className = "fp-ct";
-    txt.appendChild(document.createTextNode("designed + built by "));
+    txt.appendChild(document.createTextNode("built by "));
     var em = document.createElement("em");
     em.textContent = brand;
     txt.appendChild(em);
