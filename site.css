@@ -227,6 +227,14 @@ section.block{ padding:48px 0; }
 .paper-issue{ margin:0; border:3px solid #fff; outline:2px solid var(--edge); overflow:hidden; background:var(--paper); }
 .paper-issue img{ width:100%; height:auto; display:block; }
 .paper-issue figcaption{ padding:10px 12px; font-weight:900; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:var(--rose-ink); text-align:center; }
+/* ---------- FLWRPWR Daily editions list (newspaper) ---------- */
+.daily-editions{margin-top:20px;padding-top:16px;border-top:2px solid var(--ink);text-align:left}
+.daily-editions-kicker{margin:0;font-family:"Shrikhand",cursive;font-weight:600;font-size:15px;letter-spacing:.16em;text-transform:uppercase}
+.daily-editions-tag{margin:2px 0 0;font-style:italic;font-weight:600;opacity:.75}
+.daily-editions ul{list-style:none;margin:12px 0 0;padding:0}
+.daily-editions li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:600}
+.daily-editions li:last-child{border-bottom:0;padding-bottom:0}
+.daily-editions li em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-ink)}
 .story h2{ font-family:"Shrikhand",cursive; font-weight:600; font-size:clamp(2rem,4vw,2.9rem); line-height:1.08; }
 .story h2 .pink{ color:var(--coral); } .story h2 .leaf{ color:var(--leaf); }
 .story p{ color:var(--ink-soft); font-weight:700; margin-top:16px; max-width:56ch; }
