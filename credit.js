@@ -57,10 +57,7 @@
     a.setAttribute("aria-label", "Built by " + brand);
     var txt = document.createElement("span");
     txt.className = "fp-ct";
-    txt.appendChild(document.createTextNode("built by "));
-    var em = document.createElement("em");
-    em.textContent = brand;
-    txt.appendChild(em);
+    txt.appendChild(document.createTextNode("Built by"));
     var mark = document.createElement("span");
     mark.className = "fp-cm";
     mark.setAttribute("aria-hidden", "true");
