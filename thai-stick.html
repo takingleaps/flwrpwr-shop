@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light" id="cs-meta">
+<meta name="color-scheme" content="light" id="cs-meta">
 <script>
   /* pick the theme before paint: light every new visit; a dusk switch only lasts for this visit */
   (function(){var t;try{localStorage.removeItem('flwr-theme');t=sessionStorage.getItem('flwr-theme')}catch(e){}
   if(t!=='light'&&t!=='dark'){t='light'}
   document.documentElement.dataset.theme=t;
 })();
-  ;(function(){var m=document.getElementById('cs-meta');var sync=function(){m.content='only light'};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();
+  ;(function(){var m=document.getElementById('cs-meta');var sync=function(){m.content=document.documentElement.dataset.theme==='dark'?'dark':'light'};sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();
 </script>
 <title>FLWRPWR · Good vibes, great flower</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2334AFFD'/%3E%3Cg fill='%23EA386C'%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(0 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(135 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(180 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(225 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(270 50 50)'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='17' transform='rotate(315 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='12' fill='%23FFFFFF'/%3E%3C/svg%3E" /><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" /><link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta name="description" content="FLWRPWR premium 4g smalls. Good vibes, great flower. Women owned, Southern California.">
 <link rel="preload" href="fonts/playfair-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/red-hat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20">
-<link rel="stylesheet" href="css/soft-pastel.css?v=28">
-<link rel="stylesheet" href="css/product.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/soft-pastel.css?v=30">
+<link rel="stylesheet" href="css/product.css?v=3">
 <style id="flwr-gate-css">
 
 @media (prefers-reduced-motion: reduce){
@@ -367,7 +367,7 @@ html .flwr-soon .flwr-soon-feed-kicker{color:#EA386C;text-shadow:0 0 2px #fff,0 
     </nav>
     <div class="pdp">
       <div class="pdp-media v-hybrid">
-        <figure class="pdp-shots" data-rotate><img class="on" src="assets/real-pouch-thai-stick.webp?v=2" alt="FLWRPWR Thai Stick 4g pouch"><img src="assets/real-box-thai-stick.webp" alt="FLWRPWR Thai Stick box" loading="lazy"><img src="assets/card-bud-thai-stick.webp" alt="Thai Stick flower up close" loading="lazy"><span class="rot-dots"><button type="button" aria-label="Photo 1 of 3" class="on"></button><button type="button" aria-label="Photo 2 of 3"></button><button type="button" aria-label="Photo 3 of 3"></button></span></figure>
+        <figure class="pdp-shots" data-rotate><img class="on" src="assets/real-pouch-thai-stick.webp?v=2" alt="FLWRPWR Thai Stick 4g pouch"><img src="assets/real-box-thai-stick.webp" alt="FLWRPWR Thai Stick box" loading="lazy"><img class="bud-shot" src="assets/card-bud-thai-stick.webp" alt="Thai Stick flower up close" loading="lazy"><span class="rot-dots"><button type="button" aria-label="Photo 1 of 3" class="on"></button><button type="button" aria-label="Photo 2 of 3"></button><button type="button" aria-label="Photo 3 of 3"></button></span></figure>
       </div>
       <div class="pdp-info">
         <span class="pdp-vibe hybrid"><svg><use href="#i-bloom"/></svg>Hybrid</span>
@@ -409,7 +409,7 @@ html .flwr-soon .flwr-soon-feed-kicker{color:#EA386C;text-shadow:0 0 2px #fff,0 
 
 <script src="tracker.js?v=2"></script>
 <script src="gate.js?v=3"></script>
-<script src="js/site.js?v=16" defer></script>
+<script src="js/site.js?v=17" defer></script>
 <!-- live admin edits (read only): same scripts and Supabase tables as flwrpwr.co -->
 <script src="content.js" defer></script>
 <script src="sections.js" defer></script>

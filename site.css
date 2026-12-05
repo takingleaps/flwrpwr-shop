@@ -534,6 +534,10 @@ html[data-theme="dark"] .flwr-soon-fine, html[data-theme="dark"] .flwr-soon-cd-n
 html[data-theme="dark"] .flwr-soon-ig a{ background:#251b5c; border-color:#3a2c80; color:#ff5fa6; }
 html[data-theme="dark"] .flwr-soon-ig a:hover{ border-color:#ff5fa6; background:#3a2c80; }
 html[data-theme="dark"] .flwr-soon-feed-item{ background:#251b5c; border-color:#3a2c80; }
+/* shop tooltip is dark purple in dark mode (never plum/brown) */
+html[data-theme="dark"] .shop-tip{ background:#251b5c; border:2px solid #3a2c80; color:#f6efff; }
+html[data-theme="dark"] .shop-tip::after{ border-top-color:#251b5c; }
+html[data-theme="dark"] .shop-tip-below::after{ border-bottom-color:#251b5c; }
 html[data-theme="dark"] .flwr-soon-feed-item .ig-card-ava{ border-color:#f6efff; }
 html[data-theme="dark"] .flwr-soon-done{ color:#f6efff; text-shadow:0 1px 6px rgba(23,17,61,.6); }
 html[data-theme="dark"] .flwr-soon-blaze{ background:#251b5c; border-color:#3a2c80; }

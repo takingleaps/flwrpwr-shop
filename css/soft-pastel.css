@@ -71,7 +71,7 @@
 .ig-cap-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ig-cap b{font-weight:800;color:#c9568d;margin-right:2px}
 @media (min-width:700px){.ig-cap{font-size:13.5px}.ig-cap-t{-webkit-line-clamp:3}}
-:root[data-theme="dark"] .ig-cap{background:rgba(40,22,44,.9);color:#f6dceb;border-color:rgba(255,255,255,.12)}
+:root[data-theme="dark"] .ig-cap{background:rgba(37,27,92,.92);color:#f6dceb;border-color:rgba(255,255,255,.12)}
 :root[data-theme="dark"] .ig-cap b{color:#f7a9cb}
 
 /* ---------- 3. rounded, organic shapes ---------- */
@@ -115,7 +115,7 @@
 
 /* 8. Dark mode is DARK PURPLE (Nathan: dark mode is dark purple, no lavender, no brown), sky photo left bright */
 :root[data-theme="dark"]{
-  color-scheme:only light;
+  color-scheme:dark;
   --cream:#17113d; --surface:#251b5c; --frame:#3a2d7a; --glass:rgba(37,27,92,.92); --head-bg:#251b5c;
   --ink:#f2edff; --ink-2:#c9bef2; --line:rgba(201,190,242,.35);
   --pink:#ec2f7f; --pink-deep:#d01f6c; --pink-soft:#3a2d7a; --pink-mist:#2e2370;
@@ -303,8 +303,8 @@ html body .flwr-soon-blaze,html body .flwr-soon-form button,html body .flwr-soon
 /* ---------- 20. dark mode accents: violet family instead of crimson ---------- */
 :root[data-theme="dark"]{--pink:#ec2f7f;--pink-deep:#d01f6c;--pink-2:#f79cc3}
 :root[data-theme="dark"] .wm-word{background-image:linear-gradient(90deg,#ff7ab6,#a9c4ff,#ff7ab6)}
-:root[data-theme="dark"] :is(.vibe-card,.card-img,.vt,.best-card,.badges li,.mission-row p,.events-card,.edition,.paper){--pink-deep:#a0287a;--pink:#b8378a}
-:root[data-theme="dark"] .vt b{color:#a0287a}
+:root[data-theme="dark"] :is(.vibe-card,.card-img,.vt,.best-card,.badges li,.mission-row p,.events-card,.edition,.paper){--pink-deep:#f79cc3;--pink:#ec2f7f}
+:root[data-theme="dark"] .vt b{color:#f79cc3}
 
 /* flower cards: pouch alone, centered */
 .card-img .slide.solo .card-main{inset:6% 11%;width:78%;height:88%}
@@ -345,6 +345,16 @@ html body .flwr-soon-blaze,html body .flwr-soon-form button,html body .flwr-soon
 .daily-editions li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:600}
 .daily-editions li:last-child{border-bottom:0;padding-bottom:0}
 .daily-editions li em{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-deep)}
+
+/* ---------- Bud photos smaller on mobile (Cassandra, Dec 5): the bud sits inset in its frame so the card is less photo-dominated. Pouch + box slides untouched. ---------- */
+@media (max-width:699px){
+  /* shop grid cards: bud slide only */
+  .card-img .slide.bud .card-photo{inset:11%;width:78%;height:78%}
+  /* Best Sellers: bud photo inset in its frame, un-zoomed */
+  .best-img{display:grid;place-items:center}
+  .best-img img{width:78%;height:78%;transform:none}
+  .best-card:hover .best-img img{transform:none}
+}
 
 /* ---------- 23. round 14: real cursor back, faster ribbon, photo controls, titles that pop, calmer ticker ---------- */
 /* keep the normal pointer so links are easy to hit; the daisy just trails beside it */
@@ -494,6 +504,8 @@ main section.block:not(.story):not(.best)::after{content:"";position:absolute;z-
 .join{--wa:rgba(208,190,255,.36);--wb:rgba(249,193,218,.4)}
 .insta{--wa:rgba(255,226,150,.32);--wb:rgba(208,190,255,.36);--wy2:40%}
 :root[data-theme="dark"] main section.block::after{opacity:.4}
+/* dark-mode section washes are violet + pink only (no yellow wash, which reads warm/brown on dark purple) */
+:root[data-theme="dark"] :is(.findus,.shop,.about,.events,.insta){--wa:rgba(91,75,214,.38);--wb:rgba(247,156,195,.34)}
 @media (prefers-reduced-motion:reduce){main section.block::after{animation:none}}
 /* ---------- 28. reveal failsafe + shop-banner life (Nov 27) ---------- */
 /* Reveal failsafe: the scroll-reveal adds .in via IntersectionObserver plus
